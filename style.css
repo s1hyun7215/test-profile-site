@@ -1,0 +1,226 @@
+/* ========== 커스텀 애니메이션 ========== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes cursorBlink {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0;
+    }
+}
+
+.cursor-blink {
+    animation: cursorBlink 1.2s infinite;
+    margin-left: 4px;
+}
+
+/* ========== 히어로 섹션 ========== */
+
+.hero-section {
+    background: linear-gradient(135deg, #111827 0%, #064e3b 100%);
+}
+
+.animate-fade-in {
+    animation: fadeIn 1s ease-out forwards;
+}
+
+.animate-fade-in-delayed-1 {
+    animation: fadeIn 1s ease-out 0.2s forwards;
+    opacity: 0;
+}
+
+.animate-fade-in-delayed-2 {
+    animation: fadeIn 1s ease-out 0.4s forwards;
+    opacity: 0;
+}
+
+.animate-fade-in-delayed-3 {
+    animation: fadeIn 1s ease-out 0.6s forwards;
+    opacity: 0;
+}
+
+/* ========== 버튼 스타일 ========== */
+
+.btn {
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #10b981;
+    border: 2px solid #10b981;
+}
+
+.btn-secondary:hover {
+    background: rgba(16, 185, 129, 0.1);
+    transform: translateY(-3px);
+}
+
+/* ========== 스크롤 페이드인 효과 ========== */
+
+.scroll-fade-in {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* IntersectionObserver가 fade-in 클래스를 추가할 때만 애니메이션 시작 */
+.scroll-fade-in.fade-in {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* ========== 네비게이션 링크 ========== */
+
+.nav-link {
+    position: relative;
+    padding-bottom: 2px;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(to right, #10b981, #14b8a6);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* ========== 헤더 스크롤 상태 ========== */
+
+#header.scrolled {
+    background: rgba(17, 24, 39, 0.95);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+/* ========== 프로젝트 카드 호버 효과 ========== */
+
+.project-card {
+    transition: all 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(16, 185, 129, 0.3);
+}
+
+/* ========== 커스텀 스크롤바 ========== */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111827;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #10b981, #14b8a6);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #059669, #0d9488);
+}
+
+/* Firefox 스크롤바 */
+* {
+    scrollbar-color: #10b981 #111827;
+    scrollbar-width: thin;
+}
+
+/* ========== 부드러운 스크롤 ========== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ========== 모바일 반응형 ========== */
+
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 3rem;
+    }
+
+    .hero-section p {
+        font-size: 1.25rem;
+    }
+
+    .btn {
+        padding: 12px 24px;
+        font-size: 16px;
+    }
+
+    #header.scrolled {
+        padding: 8px 0;
+    }
+}
+
+/* ========== 선택 텍스트 스타일 ========== */
+
+::selection {
+    background: rgba(16, 185, 129, 0.3);
+    color: #10b981;
+}
+
+/* ========== 포커스 스타일 ========== */
+
+a:focus,
+button:focus {
+    outline: 2px solid #10b981;
+    outline-offset: 2px;
+}
